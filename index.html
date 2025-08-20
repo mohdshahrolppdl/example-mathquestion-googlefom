@@ -3,189 +3,194 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Math Problem Infographic</title>
+    <title>Interactive Math Solver</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
             background-color: #f0f4f8;
+            color: #1f2937;
         }
         .container {
-            max-width: 900px;
+            max-width: 800px;
         }
         .card {
             background-color: #ffffff;
-            border-radius: 1.5rem;
+            border-radius: 1rem;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease;
         }
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        .step-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #4b5563;
-        }
-        .step-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #1f2937;
-        }
-        .step-description {
-            color: #4b5563;
-        }
-        .icon-container {
-            width: 60px;
-            height: 60px;
-            border-radius: 9999px;
+        .input-group {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
+            gap: 1rem;
         }
-        .arrow {
-            color: #6b7280;
+        .input-label {
+            font-weight: 600;
+            color: #4b5563;
+        }
+        .input-field {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-field:focus {
+            border-color: #3b82f6;
+        }
+        .btn {
+            background-color: #3b82f6;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #2563eb;
+        }
+        .step-container {
+            border-left: 4px solid #3b82f6;
+            padding-left: 1.5rem;
+        }
+        .step {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+        .step-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+        .step-text {
+            color: #4b5563;
+        }
+        .final-answer {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 2rem;
+            color: #10b981;
         }
     </style>
 </head>
 <body class="p-6 md:p-10 lg:p-16">
-
-    <!-- Main Container for the Infographic -->
     <div class="container mx-auto">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-4">Interactive Math Problem Solver</h1>
+            <p class="text-gray-500 text-lg">Enter your own values to see a step-by-step solution.</p>
+        </div>
 
-        <!-- Title Section -->
-        <div class="text-center mb-12">
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 leading-tight mb-4">
-                Breaking Down Sally's Budget
-            </h1>
-            <p class="text-gray-500 text-lg md:text-xl">
-                A simple guide to solving the math problem step-by-step.
+        <div class="card p-6 md:p-8 mb-8">
+            <h2 class="text-2xl font-bold mb-4">The Problem</h2>
+            <p class="text-gray-700 leading-relaxed">
+                Sally spends a certain percentage of her weekly budget on food and another percentage on rent. She has a specific dollar amount left over. The goal is to find her total weekly budget.
             </p>
-        </div>
-
-        <!-- Problem Statement Card -->
-        <div class="card p-6 md:p-8 mb-12">
-            <div class="bg-gray-100 p-6 md:p-8 rounded-lg">
-                <p class="text-lg md:text-xl text-gray-700">
-                    **Problem:** Sally spends 15% of her weekly budget on food, and 35% on rent. She has $350 left over. How much was her budget?
-                </p>
-            </div>
-        </div>
-
-        <!-- Step 1: Combine the Spending -->
-        <div class="flex items-center justify-center flex-col md:flex-row mb-8">
-            <div class="card p-6 flex-1 mb-6 md:mb-0 md:mr-6">
-                <div class="flex flex-col md:flex-row items-start md:items-center">
-                    <div class="step-number mb-4 md:mb-0 md:mr-6">1.</div>
-                    <div class="flex-1">
-                        <h2 class="step-title mb-2">Find the Total Spending</h2>
-                        <p class="step-description">
-                            The first step is to combine the percentages she spent on food and rent.
-                        </p>
-                        <div class="bg-indigo-50 text-indigo-700 font-bold p-4 rounded-lg mt-4 text-center text-lg md:text-xl">
-                            15% (food) + 35% (rent) = <span class="text-indigo-900">50%</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="hidden md:block arrow">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-            </div>
-            <div class="md:hidden arrow transform rotate-90">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-            </div>
-        </div>
-
-        <!-- Step 2: Calculate the Remainder -->
-        <div class="flex items-center justify-center flex-col md:flex-row mb-8">
-            <div class="card p-6 flex-1 mb-6 md:mb-0 md:mr-6">
-                <div class="flex flex-col md:flex-row items-start md:items-center">
-                    <div class="step-number mb-4 md:mb-0 md:mr-6">2.</div>
-                    <div class="flex-1">
-                        <h2 class="step-title mb-2">Find the Remaining Percentage</h2>
-                        <p class="step-description">
-                            The whole budget is 100%. Subtract the amount she spent to find the remaining percentage.
-                        </p>
-                        <div class="bg-blue-50 text-blue-700 font-bold p-4 rounded-lg mt-4 text-center text-lg md:text-xl">
-                            100% (total) - 50% (spent) = <span class="text-blue-900">50%</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="hidden md:block arrow">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-            </div>
-            <div class="md:hidden arrow transform rotate-90">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-            </div>
-        </div>
-
-        <!-- Step 3: Connect the Percentage to the Amount -->
-        <div class="flex items-center justify-center flex-col md:flex-row mb-8">
-            <div class="card p-6 flex-1 mb-6 md:mb-0 md:mr-6">
-                <div class="flex flex-col md:flex-row items-start md:items-center">
-                    <div class="step-number mb-4 md:mb-0 md:mr-6">3.</div>
-                    <div class="flex-1">
-                        <h2 class="step-title mb-2">Connect Percentage to Value</h2>
-                        <p class="step-description">
-                            The problem states that she has $350 left. This is the 50% you just calculated.
-                        </p>
-                        <div class="bg-green-50 text-green-700 font-bold p-4 rounded-lg mt-4 text-center text-lg md:text-xl">
-                            <span class="text-green-900">50%</span> of her budget = <span class="text-green-900">$350</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="hidden md:block arrow">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-            </div>
-            <div class="md:hidden arrow transform rotate-90">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-            </div>
+            <p class="text-gray-700 font-bold mt-4">Original Values:</p>
+            <ul class="list-disc list-inside text-gray-700 mt-2">
+                <li>**Food:** 15%</li>
+                <li>**Rent:** 35%</li>
+                <li>**Leftover:** $350</li>
+            </ul>
         </div>
         
-        <!-- Step 4: Find the Full Budget -->
-        <div class="flex items-center justify-center flex-col md:flex-row mb-12">
-            <div class="card p-6 flex-1">
-                <div class="flex flex-col md:flex-row items-start md:items-center">
-                    <div class="step-number mb-4 md:mb-0 md:mr-6">4.</div>
-                    <div class="flex-1">
-                        <h2 class="step-title mb-2">Calculate the Total Budget</h2>
-                        <p class="step-description">
-                            Since $350 is half of her budget, multiply it by 2 to find the total.
-                        </p>
-                        <div class="bg-red-50 text-red-700 font-bold p-4 rounded-lg mt-4 text-center text-lg md:text-xl">
-                            $350 x 2 = <span class="text-red-900">$700</span>
-                        </div>
-                    </div>
+        <div class="card p-6 md:p-8 mb-8">
+            <h2 class="text-2xl font-bold mb-6">Your Values</h2>
+            <div class="flex flex-col md:flex-row gap-4 mb-6">
+                <div class="flex-1">
+                    <label for="food" class="input-label">Food (%)</label>
+                    <input type="number" id="food" value="15" class="input-field" placeholder="Enter percentage">
+                </div>
+                <div class="flex-1">
+                    <label for="rent" class="input-label">Rent (%)</label>
+                    <input type="number" id="rent" value="35" class="input-field" placeholder="Enter percentage">
+                </div>
+                <div class="flex-1">
+                    <label for="leftover" class="input-label">Leftover ($)</label>
+                    <input type="number" id="leftover" value="350" class="input-field" placeholder="Enter amount">
                 </div>
             </div>
+            <button id="calculate-btn" class="w-full btn">Calculate Steps</button>
         </div>
 
-        <!-- Conclusion -->
-        <div class="text-center">
-            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
-                The Final Answer: <span class="text-green-600">$700</span>
-            </h2>
-            <p class="text-gray-500 text-lg md:text-xl">
-                Sally's total weekly budget was $700.
-            </p>
+        <div id="solution-container" class="mt-10">
+            <!-- Solution steps will be dynamically inserted here -->
         </div>
-        
+
     </div>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const foodInput = document.getElementById('food');
+            const rentInput = document.getElementById('rent');
+            const leftoverInput = document.getElementById('leftover');
+            const calculateBtn = document.getElementById('calculate-btn');
+            const solutionContainer = document.getElementById('solution-container');
+
+            calculateBtn.addEventListener('click', () => {
+                // Clear previous solution
+                solutionContainer.innerHTML = '';
+                
+                const foodPercent = parseFloat(foodInput.value);
+                const rentPercent = parseFloat(rentInput.value);
+                const leftoverAmount = parseFloat(leftoverInput.value);
+
+                // Simple validation
+                if (isNaN(foodPercent) || isNaN(rentPercent) || isNaN(leftoverAmount)) {
+                    solutionContainer.innerHTML = `<p class="text-center text-red-500 font-bold">Please enter valid numbers for all fields.</p>`;
+                    return;
+                }
+
+                if (foodPercent + rentPercent >= 100) {
+                    solutionContainer.innerHTML = `<p class="text-center text-red-500 font-bold">The combined spending is 100% or more, so there's no money left!</p>`;
+                    return;
+                }
+
+                // Step 1: Combine percentages
+                const spentPercent = foodPercent + rentPercent;
+                addStep(1, "Combine the Spending Percentages", `First, we add the percentages spent on food and rent to find the total spending percentage.`, `${foodPercent}% + ${rentPercent}% = <span class="text-indigo-600 font-bold">${spentPercent}%</span>`);
+
+                // Step 2: Find remaining percentage
+                const remainingPercent = 100 - spentPercent;
+                addStep(2, "Find the Remaining Percentage", `Since a full budget is 100%, we subtract the spending percentage from 100% to find what percentage is left.`, `100% - ${spentPercent}% = <span class="text-blue-600 font-bold">${remainingPercent}%</span>`);
+                
+                // Step 3: Connect percentage to amount
+                addStep(3, "Connect Percentage to Amount", `The problem tells us that Sally has $${leftoverAmount} left. This amount corresponds to the remaining percentage we just calculated.`, `So, <span class="text-green-600 font-bold">${remainingPercent}%</span> of her budget is equal to <span class="text-green-600 font-bold">$${leftoverAmount}</span>.`);
+                
+                // Step 4: Calculate total budget
+                const totalBudget = (leftoverAmount / remainingPercent) * 100;
+                addStep(4, "Calculate the Total Budget", `To find the total budget (100%), we can set up a proportion or simply divide the leftover amount by the remaining percentage (in decimal form) and multiply by 100.`, `($${leftoverAmount} / ${remainingPercent}) * 100 = <span class="text-red-600 font-bold">$${totalBudget.toFixed(2)}</span>`);
+
+                // Final Answer
+                setTimeout(() => {
+                    solutionContainer.innerHTML += `<div class="final-answer">The total budget is $${totalBudget.toFixed(2)}</div>`;
+                }, 2000);
+            });
+
+            // Helper function to add a step with a fade-in effect
+            function addStep(stepNumber, title, explanation, calculation) {
+                const stepElement = document.createElement('div');
+                stepElement.classList.add('step');
+                stepElement.innerHTML = `
+                    <div class="step-container">
+                        <div class="step-title">Step ${stepNumber}: ${title}</div>
+                        <p class="step-text">${explanation}</p>
+                        <p class="step-text mt-2 text-xl font-mono">${calculation}</p>
+                    </div>
+                `;
+                solutionContainer.appendChild(stepElement);
+                setTimeout(() => {
+                    stepElement.style.opacity = 1;
+                    stepElement.style.transform = 'translateY(0)';
+                }, stepNumber * 500); // Stagger the animation
+            }
+        });
+    </script>
 </body>
 </html>
